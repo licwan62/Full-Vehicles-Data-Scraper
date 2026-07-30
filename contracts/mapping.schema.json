@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "BodyCode": {
+      "type": "string"
+    },
+    "DIMENSION_GROUP_ID": {
+      "type": "string"
+    },
+    "Doors": {
+      "type": "string"
+    },
+    "Generation": {
+      "type": "string"
+    },
+    "IterationStatus": {
+      "type": "string"
+    },
+    "Ktype": {
+      "type": "string"
+    },
+    "MatchConfidence": {
+      "type": "string"
+    },
+    "NormalizedBodyStyle": {
+      "type": "string"
+    },
+    "Notes": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "Ktype",
+    "NormalizedBodyStyle",
+    "Generation",
+    "BodyCode",
+    "Doors",
+    "DIMENSION_GROUP_ID",
+    "MatchConfidence",
+    "Notes",
+    "IterationStatus"
+  ],
+  "title": "Ktype mapping TSV row",
+  "type": "object"
+}

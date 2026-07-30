@@ -1,0 +1,37 @@
+mapping_columns:
+  - id
+  - Ktype
+  - NormalizedBodyStyle
+  - Generation
+  - BodyCode
+  - Doors
+  - DIMENSION_GROUP_ID
+  - MatchConfidence
+  - Notes
+  - IterationStatus
+
+dimension_group_columns:
+  - DIMENSION_GROUP_ID
+  - LengthMM
+  - WidthMM
+  - HeightMM
+  - DimensionSource
+  - SourceURL
+
+allowed_confidence:
+  - HIGH
+  - MEDIUM
+  - LOW
+
+allowed_iteration_status:
+  - READY
+  - PENDING
+
+retry_policy:
+  max_attempts: 3
+  base_delay_seconds: 60
+  retryable_failure_stages:
+    - SOURCE_DISCOVERY
+    - PAGE_ACCESS
+    - PDF_ACCESS
+    - DIMENSION_EXTRACTION

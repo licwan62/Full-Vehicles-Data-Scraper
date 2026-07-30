@@ -1,0 +1,13 @@
+make_aliases:
+  opel: Opel
+
+model_aliases:
+  "opel|astra h":
+    canonical_model: Astra
+    generation: H
+  "opel|astra h caravan":
+    canonical_model: Astra
+    generation: H
+  "opel|signum cc":
+    canonical_model: Signum
+    generation: ""

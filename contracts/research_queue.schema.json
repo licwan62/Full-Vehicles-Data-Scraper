@@ -1,0 +1,107 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "batch_id": {
+      "minLength": 1,
+      "title": "Batch Id",
+      "type": "string"
+    },
+    "cache_candidates": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Cache Candidates",
+      "type": "array"
+    },
+    "canonical_make": {
+      "minLength": 1,
+      "title": "Canonical Make",
+      "type": "string"
+    },
+    "canonical_model": {
+      "minLength": 1,
+      "title": "Canonical Model",
+      "type": "string"
+    },
+    "cluster_id": {
+      "minLength": 1,
+      "title": "Cluster Id",
+      "type": "string"
+    },
+    "generation_candidate": {
+      "default": "",
+      "title": "Generation Candidate",
+      "type": "string"
+    },
+    "known_boundaries": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Known Boundaries",
+      "type": "array"
+    },
+    "member_ktypes": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Member Ktypes",
+      "type": "array"
+    },
+    "normalized_body_style": {
+      "minLength": 1,
+      "title": "Normalized Body Style",
+      "type": "string"
+    },
+    "preferred_sources": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Preferred Sources",
+      "type": "array"
+    },
+    "production_end": {
+      "default": "",
+      "title": "Production End",
+      "type": "string"
+    },
+    "production_start": {
+      "default": "",
+      "title": "Production Start",
+      "type": "string"
+    },
+    "research_questions": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Research Questions",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "status": {
+      "const": "QUEUED",
+      "default": "QUEUED",
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "batch_id",
+    "cluster_id",
+    "canonical_make",
+    "canonical_model",
+    "normalized_body_style",
+    "member_ktypes",
+    "research_questions"
+  ],
+  "title": "ResearchQueueItem",
+  "type": "object"
+}

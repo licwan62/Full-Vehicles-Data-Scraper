@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "DIMENSION_GROUP_ID": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "DimensionSource": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "HeightMM": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "LengthMM": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "SourceURL": {
+      "format": "uri",
+      "type": "string"
+    },
+    "WidthMM": {
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "DIMENSION_GROUP_ID",
+    "LengthMM",
+    "WidthMM",
+    "HeightMM",
+    "DimensionSource",
+    "SourceURL"
+  ],
+  "title": "Dimension group TSV row",
+  "type": "object"
+}

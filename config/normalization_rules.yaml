@@ -1,0 +1,20 @@
+body_style_aliases:
+  "schrägheck": HATCHBACK
+  "schraegheck": HATCHBACK
+  "hatchback": HATCHBACK
+  "kombi": WAGON
+  "caravan": WAGON
+  "estate": WAGON
+  "wagon": WAGON
+  "limousine": SEDAN
+  "sedan": SEDAN
+  "coupé": COUPE
+  "coupe": COUPE
+  "cabriolet": CONVERTIBLE
+  "suv": SUV
+  "van": VAN
+
+model_body_tokens:
+  - caravan
+  - estate
+  - wagon

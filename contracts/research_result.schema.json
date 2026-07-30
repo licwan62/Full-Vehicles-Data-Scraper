@@ -1,0 +1,289 @@
+{
+  "$defs": {
+    "PendingResearchResult": {
+      "additionalProperties": false,
+      "properties": {
+        "batch_id": {
+          "minLength": 1,
+          "title": "Batch Id",
+          "type": "string"
+        },
+        "candidate_urls": {
+          "items": {
+            "format": "uri",
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Candidate Urls",
+          "type": "array"
+        },
+        "cluster_id": {
+          "minLength": 1,
+          "title": "Cluster Id",
+          "type": "string"
+        },
+        "failure_stage": {
+          "enum": [
+            "ALIAS_RESOLUTION",
+            "GENERATION_BOUNDARY",
+            "BODY_BRANCH",
+            "SOURCE_DISCOVERY",
+            "PAGE_ACCESS",
+            "PDF_ACCESS",
+            "DIMENSION_EXTRACTION",
+            "WIDTH_BASIS",
+            "SOURCE_CONFLICT",
+            "CACHE_CONFLICT",
+            "CONTRACT_VALIDATION"
+          ],
+          "title": "Failure Stage",
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "retryable": {
+          "title": "Retryable",
+          "type": "boolean"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "status": {
+          "const": "PENDING",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "batch_id",
+        "cluster_id",
+        "status",
+        "failure_stage",
+        "reason",
+        "retryable"
+      ],
+      "title": "PendingResearchResult",
+      "type": "object"
+    },
+    "ReadyResearchResult": {
+      "additionalProperties": false,
+      "properties": {
+        "batch_id": {
+          "minLength": 1,
+          "title": "Batch Id",
+          "type": "string"
+        },
+        "body_code": {
+          "default": "",
+          "title": "Body Code",
+          "type": "string"
+        },
+        "branches": {
+          "items": {
+            "$ref": "#/$defs/ResearchBranch"
+          },
+          "minItems": 1,
+          "title": "Branches",
+          "type": "array"
+        },
+        "canonical_make": {
+          "minLength": 1,
+          "title": "Canonical Make",
+          "type": "string"
+        },
+        "canonical_model": {
+          "minLength": 1,
+          "title": "Canonical Model",
+          "type": "string"
+        },
+        "cluster_id": {
+          "minLength": 1,
+          "title": "Cluster Id",
+          "type": "string"
+        },
+        "generation": {
+          "default": "",
+          "title": "Generation",
+          "type": "string"
+        },
+        "notes": {
+          "default": "",
+          "title": "Notes",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "status": {
+          "const": "READY",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "batch_id",
+        "cluster_id",
+        "status",
+        "canonical_make",
+        "canonical_model",
+        "branches"
+      ],
+      "title": "ReadyResearchResult",
+      "type": "object"
+    },
+    "ResearchBranch": {
+      "additionalProperties": false,
+      "properties": {
+        "bed_class": {
+          "default": "",
+          "title": "Bed Class",
+          "type": "string"
+        },
+        "body_code": {
+          "default": "",
+          "title": "Body Code",
+          "type": "string"
+        },
+        "branch_key": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+          "title": "Branch Key",
+          "type": "string"
+        },
+        "cab_class": {
+          "default": "",
+          "title": "Cab Class",
+          "type": "string"
+        },
+        "dimension_source": {
+          "minLength": 3,
+          "title": "Dimension Source",
+          "type": "string"
+        },
+        "doors": {
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 1,
+          "title": "Doors",
+          "type": "array"
+        },
+        "external_package": {
+          "default": "",
+          "title": "External Package",
+          "type": "string"
+        },
+        "facelift_stage": {
+          "default": "",
+          "title": "Facelift Stage",
+          "type": "string"
+        },
+        "height_mm": {
+          "exclusiveMinimum": 0,
+          "title": "Height Mm",
+          "type": "integer"
+        },
+        "length_mm": {
+          "exclusiveMinimum": 0,
+          "title": "Length Mm",
+          "type": "integer"
+        },
+        "member_ktypes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Member Ktypes",
+          "type": "array"
+        },
+        "normalized_body_style": {
+          "minLength": 1,
+          "title": "Normalized Body Style",
+          "type": "string"
+        },
+        "rear_wheel_class": {
+          "default": "",
+          "title": "Rear Wheel Class",
+          "type": "string"
+        },
+        "roof_class": {
+          "default": "",
+          "title": "Roof Class",
+          "type": "string"
+        },
+        "source_url": {
+          "format": "uri",
+          "minLength": 1,
+          "title": "Source Url",
+          "type": "string"
+        },
+        "wheelbase_class": {
+          "default": "",
+          "title": "Wheelbase Class",
+          "type": "string"
+        },
+        "widebody_class": {
+          "default": "",
+          "title": "Widebody Class",
+          "type": "string"
+        },
+        "width_basis": {
+          "const": "WITHOUT_MIRRORS",
+          "title": "Width Basis",
+          "type": "string"
+        },
+        "width_mm": {
+          "exclusiveMinimum": 0,
+          "title": "Width Mm",
+          "type": "integer"
+        },
+        "year_end": {
+          "default": "",
+          "title": "Year End",
+          "type": "string"
+        },
+        "year_start": {
+          "default": "",
+          "title": "Year Start",
+          "type": "string"
+        }
+      },
+      "required": [
+        "branch_key",
+        "normalized_body_style",
+        "doors",
+        "length_mm",
+        "width_mm",
+        "height_mm",
+        "width_basis",
+        "dimension_source",
+        "source_url"
+      ],
+      "title": "ResearchBranch",
+      "type": "object"
+    }
+  },
+  "discriminator": {
+    "mapping": {
+      "PENDING": "#/$defs/PendingResearchResult",
+      "READY": "#/$defs/ReadyResearchResult"
+    },
+    "propertyName": "status"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/ReadyResearchResult"
+    },
+    {
+      "$ref": "#/$defs/PendingResearchResult"
+    }
+  ]
+}

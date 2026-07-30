@@ -1,0 +1,28 @@
+sources:
+  - source_id: official
+    source_name: Manufacturer technical data
+    domain: ""
+    priority: 10
+    preferred_for: [all]
+    market_scope: EU
+    width_basis_reliability: HIGH
+    requires_crosscheck: false
+    enabled: true
+  - source_id: automobile_catalog
+    source_name: Automobile Catalog direct specification page
+    domain: automobile-catalog.com
+    priority: 20
+    preferred_for: [historic]
+    market_scope: global
+    width_basis_reliability: MEDIUM
+    requires_crosscheck: true
+    enabled: true
+  - source_id: auto_data
+    source_name: Auto-Data direct specification page
+    domain: auto-data.net
+    priority: 30
+    preferred_for: [modern]
+    market_scope: EU
+    width_basis_reliability: MEDIUM
+    requires_crosscheck: true
+    enabled: true
