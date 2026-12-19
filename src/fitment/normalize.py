@@ -24,7 +24,7 @@ def _load_yaml(path: Path) -> dict[str, Any]:
 
 def normalize_month_year(value: str) -> str:
     value = compact(value)
-    if not value:
+    if not value or value == "-":
         return ""
     try:
         return datetime.strptime(value, "%b %Y").strftime("%Y-%m")

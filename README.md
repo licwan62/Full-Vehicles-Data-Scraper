@@ -79,6 +79,66 @@ python -m fitment.cli run-batch --batch-id opel_sample
 python -m fitment.cli run-batch --batch-id opel_sample --merge
 ```
 
+## 自动分批研究
+
+`scripts/run_batch_series.ps1` 可顺序执行：
+
+```text
+切分输入行范围
+  → run-batch 准备与缓存查询
+  → WAITING_RESEARCH 时调用 Codex 实时研究
+  → run-batch 完整校验、导出和 merge
+  → 仅在成功合并后进入下一批
+```
+
+先用 Dry Run 检查批次编号和行范围，不调用 Codex、也不写批次：
+
+```powershell
+.\scripts\run_batch_series.ps1 `
+  -InputPath ".\data\input\ktype-after10000.tsv" `
+  -BatchSize 100 `
+  -StartRow 1 `
+  -MaxBatches 3 `
+  -DryRun
+```
+
+实际运行前三批：
+
+```powershell
+.\scripts\run_batch_series.ps1 `
+  -InputPath ".\data\input\ktype-after10000.tsv" `
+  -BatchSize 100 `
+  -StartRow 1 `
+  -MaxBatches 3
+```
+
+持续处理全部批次，并让每一批无限迭代到 PENDING 为 0：
+
+```powershell
+.\scripts\run_batch_series.ps1 `
+  -InputPath ".\data\input\ktype-after10000.tsv" `
+  -BatchSize 100 `
+  -StartRow 1 `
+  -MaxBatches 0 `
+  -MaxCodexRunsPerBatch 0
+```
+
+`MaxBatches` 默认为 `1`，设置为 `0` 才会一直处理到输入末尾。建议先观察少量批次的
+API 用量和 PENDING 比例，再扩大范围。脚本使用确定性批次 ID，重复执行同一命令会
+复用检查点、已完成结果和 SQLite 缓存。
+
+每个批次默认最多调用 Codex 三次；已有 `PENDING_REVIEW` 时也会继续针对待定簇
+补充研究。设置 `-MaxCodexRunsPerBatch 0` 表示不限制研究轮次：脚本会持续迭代，
+直到当前批次 PENDING 为 0、成功 merge 后才进入下一批。此模式可能产生较高 API
+用量，也可能在确实找不到可靠证据的簇上长期运行。
+
+默认情况下，Python 的成功输出会被抑制，Codex 的详细输出写入当前批次的
+`codex-run-NN.log`，终端只显示批次和迭代进度；需要实时显示完整 Codex 输出时
+可加 `-ShowCodexOutput`。
+达到非零次数上限仍有 PENDING 时，序列会以警告正常暂停；异常阶段、Codex 非零
+退出或验证失败仍会作为程序错误停止。Codex 提示模板位于
+`prompts/research_batch.md`。
+
 累计文件：
 
 - `data/snapshots/ktype_mapping_all.tsv`

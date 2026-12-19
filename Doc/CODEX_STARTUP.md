@@ -725,8 +725,7 @@ codex --search `
 
 ```powershell
 Get-Content ".\prompts\current_batch.md" -Raw |
-  codex exec `
-    --search `
+  codex --search exec `
     --sandbox workspace-write `
     -C "D:\eu-ktype-fitment" `
     -
@@ -1043,4 +1042,3 @@ Validation: NOT READY
 最终生产项目的成功标准是：
 
 > 输入一个明确的 Ktype 行范围后，系统先聚类并复用缓存，只研究新的物理车身簇；研究事实经契约验证后由 Python 事务写入 SQLite，随后生成并机械验证两张完整 TSV。任务可中断恢复，历史尺寸事实不可静默覆盖，无法闭合的证据明确保持 PENDING。
-
